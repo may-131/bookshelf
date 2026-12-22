@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>shelf</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 32px;
+      background: #fff;
+      color: #222;
+    }
+    .shelf {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #ccc;
+      margin-bottom: 32px;
+      min-height: 130px;
+    }
+    .book {
+      width: 24px;
+      height: 120px;
+      background: #ddd;
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      padding: 4px 2px;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .book:hover {
+      transform: translateY(-8px);
+      background: #bbb;
+    }
+    #popup {
+      position: fixed;
+      display: none;
+      background: #fff8a6;
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      font-size: 12px;
+      max-width: 220px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="popup"></div>
+
+  <script>
+    const data = {
+      "2026": [
+        { title: "星の王子さま",
+          note: "まだ読んでない。",
+          cover: "img_cf4d5d9e5d5cb8362d71132cc34b1229540596.avif" },
+        { title: "本B", note: "感想B" },
+        { title: "本C", note: "感想C" }
+      ],
+      "2025": [
+        { title: "本D", note: "感想D" }
+      ]
+    };
+
+    const app = document.getElementById("app");
+    const popup = document.getElementById("popup");
+
+    for (const [year, books] of Object.entries(data)) {
+      const h2 = document.createElement("h2");
+      h2.textContent = year;
+      app.appendChild(h2);
+
+      const shelf = document.createElement("div");
+      shelf.className = "shelf";
+
+      for (const book of books) {
+        const el = document.createElement("div");
+        el.className = "book";
+        el.textContent = book.title;
+
+        el.onmousemove = (e) => {
+          popup.style.display = "block";
+          popup.style.left = `${e.clientX + 12}px`;
+          popup.style.top = `${e.clientY + 12}px`;
+          popup.innerHTML = `<strong>${book.title}</strong><br>${book.note}`;
+        };
+        el.onmouseleave = () => {
+          popup.style.display = "none";
+        };
+
+        shelf.appendChild(el);
+      }
+      app.appendChild(shelf);
+    }
+  </script>
+</body>
+</html>

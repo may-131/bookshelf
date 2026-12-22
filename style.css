@@ -1,0 +1,88 @@
+body {
+  font-family: sans-serif;
+  padding: 32px;
+  background: #fff;
+  color: #222;
+}
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 32px;
+  min-height: 130px;
+}
+
+.book {
+  --book-bg: #ddd;
+  --book-hover: #bbb;
+  width: 24px;
+  height: 120px;
+  background: var(--book-bg);
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  padding: 4px 2px;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.book:hover {
+  transform: translateY(-8px);
+  background: var(--book-hover);
+}
+
+/* 本ごとの色指定 */
+.book--prince {
+  --book-bg: #f6df8b;
+  --book-hover: #e7c95c;
+}
+
+.book--sky {
+  --book-bg: #cfe3f5;
+  --book-hover: #b2d1ec;
+}
+
+.book--rose {
+  --book-bg: #f2d2d9;
+  --book-hover: #e3b4bf;
+}
+
+.book--sage {
+  --book-bg: #d4e5d2;
+  --book-hover: #b7d2b4;
+}
+
+#popup {
+  position: fixed;
+  display: none;
+  background: #fff8a6;
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  font-size: 12px;
+  max-width: 280px;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.popup-inner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.popup-cover {
+  width: 64px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.popup-text {
+  line-height: 1.5;
+}
